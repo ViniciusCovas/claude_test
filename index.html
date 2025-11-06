@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satellite Address Viewer</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛰️ Satellite Address Viewer</h1>
+            <p>View satellite imagery of any address worldwide</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="addressInput"
+                    placeholder="Enter an address (e.g., 1600 Amphitheatre Parkway, Mountain View, CA)"
+                    autocomplete="off"
+                />
+                <button id="searchBtn" onclick="searchAddress()">
+                    <span class="btn-text">Search</span>
+                    <span class="btn-loading" style="display: none;">Searching...</span>
+                </button>
+            </div>
+            <div id="statusMessage" class="status-message"></div>
+        </div>
+
+        <div class="controls">
+            <label class="toggle-label">
+                <input type="checkbox" id="satelliteToggle" checked onchange="toggleMapLayer()">
+                <span>Satellite View</span>
+            </label>
+            <div class="zoom-controls">
+                <button onclick="adjustZoom(1)" title="Zoom In">+</button>
+                <button onclick="adjustZoom(-1)" title="Zoom Out">−</button>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="info-panel" id="infoPanel" style="display: none;">
+            <h3>Location Information</h3>
+            <div id="locationInfo"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
